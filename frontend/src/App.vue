@@ -92,6 +92,19 @@ onBeforeUnmount(() => window.removeEventListener('scroll', checkActiveSection));
 </template>
 
 <style scoped lang="scss">
+@keyframes calendly-pulse {
+  0% {
+    scale: 1;
+    opacity: .8;
+  }
+
+  70%,
+  100% {
+    scale: 1.7;
+    opacity: 0;
+  }
+}
+
 .calendly {
   position: fixed;
   right: 2rem;
@@ -105,11 +118,29 @@ onBeforeUnmount(() => window.removeEventListener('scroll', checkActiveSection));
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: .5s;
-  box-shadow: 3px 3px 8px 0 rgba($color: #000000, $alpha: .7);
+  transition: background-color .3s, box-shadow .3s;
+  box-shadow: 0 4px 12px -2px rgba($color: #000000, $alpha: .45);
 
+  // icône bien centrée dans le rond
+  svg {
+    display: block;
+  }
+
+  // Survol sans mouvement : fond plus foncé et ombre plus marquée
   &:hover {
-    scale: 1.1;
+    background-color: #8f450b;
+    box-shadow: 0 6px 18px -4px rgba($color: #000000, $alpha: .6);
+  }
+
+  // Onde qui attire l'attention sur la prise de rendez-vous
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid #ad550f;
+    animation: calendly-pulse 2.8s ease-out infinite;
+    pointer-events: none;
   }
 }
 
