@@ -9,7 +9,8 @@
                     condition physique, renforcer leur confiance en eux et cultiver un bien-être durable, tant pour le
                     corps que pour l'esprit.</p>
                 <p>Ensemble, nous définissons vos objectifs et mettons en place un programme sur mesure, adapté à votre
-                    mode de vie et à vos disponibilités. Mon ambition est de vous guider avec expertise et motivation
+                    mode de vie et à vos disponibilités, en <strong>coaching sportif à domicile au Mans</strong> (Sarthe) ou
+                    <strong>en ligne</strong>, où que vous soyez. Mon ambition est de vous guider avec expertise et motivation
                     vers une transformation positive et durable.</p>
             </div>
         </div>

@@ -45,6 +45,6 @@ export default defineConfig({
   ssr: {
     // paquets à compiler avec l'app pendant le pré-rendu
     // hookable : unhead (vite-ssg) a besoin de la v6, la racine contient la v5 (vee-validate)
-    noExternal: ['vue-collapsed', '@fortawesome/vue-fontawesome', 'hookable', /^@?unhead/],
+    noExternal: ['@fortawesome/vue-fontawesome', 'hookable', /^@?unhead/],
   },
 })

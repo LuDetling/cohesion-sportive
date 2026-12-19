@@ -111,6 +111,16 @@
                 font-size: 18px;
                 font-weight: bold;
                 text-align: center;
+
+                // Petit trait décoratif sous le titre
+                &::after {
+                    content: '';
+                    display: block;
+                    width: 60px;
+                    height: 2px;
+                    margin: .75rem auto 0;
+                    background-color: #ad550f;
+                }
             }
 
             ul {

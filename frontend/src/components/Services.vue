@@ -3,22 +3,14 @@
         <h2>Découvrez mes services & tarifs</h2>
         <div class="flex-content">
             <div class="left-content">
-                <div class="left-content-background">
+                <div class="left-content-background" ref="bgLeft">
                     <div class="content">
                         <h3>Coaching à domicile</h3>
                         <a href="https://calendly.com/cohesion-sportive"
                             class="btn btn-border" target="_blank" rel="noopener">Réserver mon coaching</a>
                         <div class="arrow">↓</div>
-                        <div class="accordion">
-                            <button @click="(isExpandedLeftTop = !isExpandedLeftTop) && (isExpandedLeftBottom = false)"
-                                :class="{ collapse: isExpandedLeftTop }">
-                                <h4>Votre accompagnement en détail</h4>
-                                <div class="content-plus">
-                                    <div class="plus"></div>
-                                    <div class="moins"></div>
-                                </div>
-                            </button>
-                            <Collapse :when="isExpandedLeftTop">
+                        <Accordion title="Votre accompagnement en détail" title-tag="h4" variant="dark" name="services-domicile"
+                            @toggle="onToggle('leftTop', 'left', $event)">
                                 <ul>
                                     <li>Appel avant la première séance : Un échange pour cerner vos objectifs, vos
                                         besoins
@@ -35,19 +27,9 @@
                                         vos progrès et discussion sur les prochaines étapes pour prolonger vos succès.
                                     </li>
                                 </ul>
-                            </Collapse>
-                        </div>
-                        <div class="accordion">
-                            <button
-                                @click="(isExpandedLeftBottom = !isExpandedLeftBottom) && (isExpandedLeftTop = false)"
-                                :class="{ collapse: isExpandedLeftBottom }">
-                                <h4>Pourquoi choisir cette prestation ?</h4>
-                                <div class="content-plus">
-                                    <div class="plus"></div>
-                                    <div class="moins"></div>
-                                </div>
-                            </button>
-                            <Collapse :when="isExpandedLeftBottom">
+                            </Accordion>
+                        <Accordion title="Pourquoi choisir cette prestation ?" title-tag="h4" variant="dark" name="services-domicile"
+                            @toggle="onToggle('leftBottom', 'left', $event)">
                                 <ul>
                                     <li>Le premier avantage du coaching à domicile, c’est ma présence pour vous soutenir
                                         à
@@ -66,8 +48,7 @@
                                         concentré
                                         sur votre séance et vos sensations. La progression est assurée.</li>
                                 </ul>
-                            </Collapse>
-                        </div>
+                            </Accordion>
                     </div>
                 </div>
 
@@ -96,23 +77,14 @@
 
             <!-- RIGHT CONTENT -->
             <div class="right-content">
-                <div class="right-content-background">
+                <div class="right-content-background" ref="bgRight">
                     <div class="content">
                         <h3>Coaching en ligne</h3>
                         <a href="https://calendly.com/cohesion-sportive"
                             class="btn btn-border" target="_blank" rel="noopener">Réserver mon coaching</a>
                         <div class="arrow">↓</div>
-                        <div class="accordion">
-                            <button
-                                @click="(isExpandedRightTop = !isExpandedRightTop) && (isExpandedRightBottom = false)"
-                                :class="{ collapse: isExpandedRightTop }">
-                                <h4>Votre accompagnement en détail</h4>
-                                <div class="content-plus">
-                                    <div class="plus"></div>
-                                    <div class="moins"></div>
-                                </div>
-                            </button>
-                            <Collapse :when="isExpandedRightTop">
+                        <Accordion title="Votre accompagnement en détail" title-tag="h4" variant="dark" name="services-en-ligne"
+                            @toggle="onToggle('rightTop', 'right', $event)">
                                 <ul>
                                     <li>Appel de début de programme : Un premier échange pour comprendre vos
                                         objectifs,
@@ -127,19 +99,9 @@
                                         envisager la suite de votre parcours sportif.
                                     </li>
                                 </ul>
-                            </Collapse>
-                        </div>
-                        <div class="accordion">
-                            <button
-                                @click="(isExpandedRightBottom = !isExpandedRightBottom) && (isExpandedRightTop = false)"
-                                :class="{ collapse: isExpandedRightBottom }">
-                                <h4>Pourquoi choisir cette prestation ?</h4>
-                                <div class="content-plus">
-                                    <div class="plus"></div>
-                                    <div class="moins"></div>
-                                </div>
-                            </button>
-                            <Collapse :when="isExpandedRightBottom">
+                            </Accordion>
+                        <Accordion title="Pourquoi choisir cette prestation ?" title-tag="h4" variant="dark" name="services-en-ligne"
+                            @toggle="onToggle('rightBottom', 'right', $event)">
                                 <ul>
                                     <li>Le coaching en ligne vous permet d’organiser vos séances en fonction de
                                         votre
@@ -166,13 +128,13 @@
                                         franchie vers votre objectif.
                                     </li>
                                 </ul>
-                            </Collapse>
-                        </div>
+                            </Accordion>
                     </div>
                 </div>
                 <div class="tarifs">
                     <div>
-                        <h3>Contrat</h3>
+                        <h3>Programme en ligne</h3>
+                        <p class="text-seance">Formule et tarif adaptés à votre programme et à la fréquence de suivi.</p>
                         <a href="https://calendly.com/cohesion-sportive"
                             class="btn btn-border-brown" target="_blank" rel="noopener">Réserver mon coaching</a>
                     </div>
@@ -182,14 +144,49 @@
     </section>
 </template>
 <script setup>
-import { ref } from 'vue'
-import { Collapse } from 'vue-collapsed'
+import { reactive, ref, onMounted, onBeforeUnmount } from 'vue'
+import Accordion from './Accordion.vue'
 
-const isExpandedLeftTop = ref(false)
-const isExpandedLeftBottom = ref(false)
-const isExpandedRightTop = ref(false)
-const isExpandedRightBottom = ref(false)
+// Les images de fond gardent la taille qu'elles ont accordéons fermés :
+// quand un accordéon s'ouvre, le bloc s'allonge sans agrandir l'image.
+const ANIMATION_MS = 500 // un peu plus que l'ouverture/fermeture des accordéons (0,45 s)
+
+const bgLeft = ref(null)
+const bgRight = ref(null)
+const open = reactive({ leftTop: false, leftBottom: false, rightTop: false, rightBottom: false })
+const settlingUntil = { left: 0, right: 0 }
+
+const isClosed = (side) => side === 'left'
+    ? !open.leftTop && !open.leftBottom
+    : !open.rightTop && !open.rightBottom
+
+const measure = (side) => {
+    const el = side === 'left' ? bgLeft.value : bgRight.value
+    if (!el || !isClosed(side) || Date.now() < settlingUntil[side]) return
+    el.style.setProperty('--bg-height', `${el.offsetHeight}px`)
+}
+
+const onToggle = (accordion, side, isOpen) => {
+    open[accordion] = isOpen
+    // On attend la fin de l'animation avant de mesurer la hauteur « fermée »
+    settlingUntil[side] = Date.now() + ANIMATION_MS
+    if (isClosed(side)) setTimeout(() => measure(side), ANIMATION_MS + 20)
+}
+
+let resizeObserver
+onMounted(() => {
+    measure('left')
+    measure('right')
+    // Recalcule si la largeur de l'écran ou la police change la hauteur du bloc fermé
+    resizeObserver = new ResizeObserver(() => {
+        measure('left')
+        measure('right')
+    })
+    ;[bgLeft.value, bgRight.value].forEach((el) => el && resizeObserver.observe(el))
+})
+onBeforeUnmount(() => resizeObserver?.disconnect())
 </script>
+
 <style lang="scss" scoped>
 .offre {
     h3 {
@@ -271,15 +268,27 @@ section {
             padding: 200px 50px;
             position: relative;
             margin-bottom: 3rem;
-            // background-attachment: fixed;
             background-repeat: no-repeat;
-            // -webkit-background-size: cover;
-            // -moz-background-size: cover;
-            // -o-background-size: cover;
             background-size: cover;
             position: relative;
             border-radius: 16px;
             overflow: hidden;
+            background-color: #3b3632;
+
+            // Image de fond : hauteur figée sur le bloc fermé (voir --bg-height dans le script)
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: var(--bg-height, 100%);
+                background-repeat: no-repeat;
+                background-size: cover;
+                background-position: inherit;
+                // fondu en bas pour une transition douce quand le bloc s'allonge
+                mask-image: linear-gradient(to bottom, #000 88%, transparent);
+            }
 
             @media screen and (max-width: 929px) {
                 background-attachment: scroll;
@@ -319,75 +328,20 @@ section {
                 }
 
                 .accordion {
-                    margin-bottom: 1rem;
+                    margin-bottom: .5rem;
 
-                    button {
-                        cursor: pointer;
-                        border: none;
-                        padding: 0;
-                        border: none;
-                        background-color: transparent;
-                        display: flex;
-                        align-items: center;
-                        column-gap: 1rem;
-                        justify-content: space-between;
-                        width: 100%;
-                        padding: 1rem;
-                        border-bottom: 1px solid white;
-                        margin-bottom: 1rem;
+                    ul {
+                        padding: 0 40px;
+                        list-style: disc;
 
-                        h4 {
-                            color: white;
+                        @media screen and (max-width: 600px) {
+                            padding: 0 20px;
                         }
 
-                        .content-plus {
-                            position: relative;
-                            width: 14px;
-
-                            .plus,
-                            .moins {
-                                width: 14px;
-                                height: 1px;
-                                background-color: white;
-                                position: absolute;
-                                left: 0;
-                                transition: .5s;
-                            }
-
-                            .plus {
-                                transform: rotate(90deg);
-                            }
-
-                        }
-
-                        &.collapse {
-                            .plus {
-                                transform: rotate(270deg);
-                                opacity: 0;
-                            }
-
-                            .moins {
-                                transform: rotate(180deg);
-                            }
-                        }
-                    }
-
-                    >div {
-                        padding: 1rem;
-
-                        ul {
-                            padding: 0 40px;
-                            list-style: disc;
-
-                            @media screen and (max-width: 600px) {
-                                padding: 0 20px;
-                            }
-
-                            li {
-                                margin-bottom: 1.5rem;
-                                line-height: 1.4;
-                                font-size: 15px;
-                            }
+                        li {
+                            margin-bottom: 1.5rem;
+                            line-height: 1.4;
+                            font-size: 15px;
                         }
                     }
                 }
@@ -397,14 +351,18 @@ section {
         }
 
         .left-content-background {
-            background-image: url('@/assets/images/exo-sol.webp');
-            // background-size: cover;
+            &::before {
+                background-image: url('@/assets/images/exo-sol.webp');
+            }
+
             color: white;
         }
 
         .right-content-background {
-            background-image: url('@/assets/images/nourriture.webp');
-            // background-size: contain;
+            &::before {
+                background-image: url('@/assets/images/nourriture.webp');
+            }
+
             color: white;
             background-position: right;
         }
@@ -452,6 +410,12 @@ section {
     flex-wrap: wrap;
     gap: 2rem;
     justify-content: space-around;
+
+    p {
+        text-align: center;
+        font-size: 14px;
+        margin-bottom: 1.5rem;
+    }
 }
 
 h3 {

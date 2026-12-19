@@ -11,9 +11,11 @@ const toggleMenu = () => {
 }
 
 const activeSection = ref('')
+const isScrolled = ref(false)
 
 const checkActiveSection = () => {
   const scrollPosition = window.scrollY;
+  isScrolled.value = scrollPosition > 20;
   const windowHeight = window.innerHeight;
   const sections = document.querySelectorAll('section');
   sections.forEach(section => {
@@ -26,14 +28,17 @@ const checkActiveSection = () => {
 }
 
 // Uniquement dans le navigateur (pas pendant le pré-rendu)
-onMounted(() => window.addEventListener('scroll', checkActiveSection));
+onMounted(() => {
+  window.addEventListener('scroll', checkActiveSection, { passive: true });
+  checkActiveSection();
+});
 onBeforeUnmount(() => window.removeEventListener('scroll', checkActiveSection));
 
 </script>
 
 <template>
   <header>
-    <div class="wrapper">
+    <div class="wrapper" :class="{ scrolled: isScrolled }">
       <nav class="nav">
         <div class="nav-content">
           <a href="#who" :class="{ 'active': activeSection === 'who' }">
@@ -114,6 +119,11 @@ onBeforeUnmount(() => window.removeEventListener('scroll', checkActiveSection));
   z-index: 1000;
   background-color: rgba($color: #f8f6f6, $alpha: .9);
   backdrop-filter: blur(5px);
+  transition: box-shadow .4s, background-color .4s;
+
+  &.scrolled {
+    box-shadow: 0 6px 24px -12px rgba($color: #000000, $alpha: .35);
+  }
 
   @media all and (max-width: 900px) {
     background-color: #f8f6f6;

@@ -147,4 +147,15 @@
     }
 
 }
+
+// ---------- Entrée de la bannière : un seul fondu discret ----------
+.banner-header {
+    .on-img {
+        animation: fade-up 1s .2s ease-out backwards;
+    }
+
+    .scroll-down {
+        animation: fade-up 1s .8s ease-out backwards;
+    }
+}
 </style>
