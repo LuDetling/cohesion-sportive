@@ -7,8 +7,8 @@ export const routes = [
     name: 'home',
     component: HomeView,
     meta: {
-      title: 'Coach sportive au Mans et en ligne | Cohésion Sportive – Chloé Douguedroit',
-      description: 'Chloé Douguedroit, coach sportive diplômée au Mans (72) : coaching personnalisé à domicile et en ligne, programmes sur mesure, Pilates et renforcement musculaire. 50 € la séance.'
+      title: 'Coach sportive au Mans et en ligne | Cohésion Sportive',
+      description: 'Chloé Douguedroit, coach sportive diplômée au Mans : coaching sportif à domicile et en ligne, programmes sur mesure et suivi personnalisé. 50 € la séance.'
     },
   },
   {

@@ -1,19 +1,19 @@
 <template>
     <footer>
         <a href="/" aria-label="Cohésion Sportive - retour en haut" class="logo-footer">
-            <img src="@/assets/images/logo-sans-texte.webp" alt="" width="70" loading="lazy">
+            <img src="@/assets/images/logo-sans-texte.webp" alt="" width="70" height="87" loading="lazy">
         </a>
         <div>
             <div>Le Mans, France</div>
             <div>72000</div>
         </div>
         <div>
-            <h2>Contactez-moi</h2>
+            <p class="footer-title">Contactez-moi</p>
             <a href="tel:+33674615790">06 74 61 57 90</a>
             <a href="mailto:cohesion.sportive@outlook.com">cohesion.sportive@outlook.com</a>
         </div>
         <div>
-            <h2>Me retrouver</h2>
+            <p class="footer-title">Me retrouver</p>
             <div class="social">
                 <a href="https://www.linkedin.com/in/chloe-douguedroit-649896331/" target="_blank" rel="noopener"
                     aria-label="LinkedIn de Chloé Douguedroit">
@@ -74,7 +74,7 @@ footer {
             }
         }
 
-        h2 {
+        .footer-title {
             font-size: 15px;
             font-weight: bold;
             margin-bottom: .5rem;

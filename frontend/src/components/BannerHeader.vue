@@ -1,7 +1,7 @@
 <template>
     <div class="banner-header">
         <div class="on-img">
-            <img src="@/assets/images/logo-grey.webp" alt="Logo Cohésion Sportive" class="logo-header" width="300" fetchpriority="high">
+            <img src="@/assets/images/logo-grey.webp" alt="Logo Cohésion Sportive" class="logo-header" width="300" height="300" fetchpriority="high">
             <div class="right-content">
                 <h1>
                     <span class="name">Chloé Douguedroit</span>
@@ -14,7 +14,7 @@
             </div>
         </div>
         <a href="#description" class="scroll-down" aria-label="Descendre vers la présentation">
-            <img src="../assets/images/scroll-down.webp" alt="" width="50" aria-hidden="true">
+            <img src="../assets/images/scroll-down.webp" alt="" width="50" height="50" aria-hidden="true">
         </a>
     </div>
 </template>

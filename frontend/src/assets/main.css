@@ -2,8 +2,13 @@
 
 @font-face {
   font-family: 'Comfortaa';
-  src: url("../assets/fonts/Comfortaa-VariableFont_wght.ttf");
+  src: url("../assets/fonts/Comfortaa-VariableFont_wght.woff2") format("woff2");
   font-display: swap;
+}
+
+/* Les attributs width/height des <img> évitent les sauts de mise en page, sans déformer l'image */
+img {
+  height: auto;
 }
 
 #app {

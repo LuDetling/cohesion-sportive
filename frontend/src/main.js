@@ -17,7 +17,9 @@ library.add(faLinkedinIn, faInstagram, faCalendarDays)
 export const createApp = ViteSSG(
   App,
   { routes, base: import.meta.env.BASE_URL },
-  ({ app, router }) => {
+  ({ app, router, head }) => {
+    // Sans ça, le pré-rendu écrit <html lang="en">
+    head?.push({ htmlAttrs: { lang: 'fr' } })
     app.component('font-awesome-icon', FontAwesomeIcon)
     setupRouterMeta(router)
   },
