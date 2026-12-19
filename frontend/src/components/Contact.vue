@@ -48,7 +48,6 @@
 import { Field, Form, ErrorMessage } from 'vee-validate';
 import { ref } from 'vue';
 import * as yup from 'yup';
-import emailjs from '@emailjs/browser'
 
 const message = ref('');
 const phoneRegExp = /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/
@@ -69,6 +68,8 @@ const sendEmail = async (values, { resetForm }) => {
     try {
         statusMessage.value = "Envoi en cours..."
 
+        // EmailJS n'est téléchargé qu'au moment de l'envoi
+        const { default: emailjs } = await import('@emailjs/browser')
         await emailjs.send(
             import.meta.env.VITE_EMAILJS_SERVICE_ID,
             import.meta.env.VITE_EMAILJS_TEMPLATE_ID,

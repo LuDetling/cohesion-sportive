@@ -24,7 +24,8 @@
 <style lang="scss" scoped>
 .banner-header {
     position: relative;
-    background-image: url("@/assets/images/header.webp");
+    // image dans public/images, préchargée dans index.html (élément le plus visible au chargement)
+    background-image: url("/images/banner.webp");
     background-repeat: no-repeat;
     background-attachment: fixed;
     background-position: center;

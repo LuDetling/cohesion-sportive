@@ -8,6 +8,10 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://cohesion-sportive.fr/">
     <link rel="icon" href="/favicon.ico">
+    <!-- Image de la bannière : premier élément visible, chargée en priorité -->
+    <link rel="preload" href="/images/banner.webp" as="image" type="image/webp" fetchpriority="high">
+    <!-- Police chargée en priorité (évite que le texte change d'apparence au chargement) -->
+    <link rel="preload" href="/fonts/comfortaa.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="theme-color" content="#ffffff">
 
     <!-- Open Graph / partage réseaux sociaux -->

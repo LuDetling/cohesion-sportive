@@ -50,7 +50,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', checkActiveSection));
             <p>Pourquoi moi ?</p>
           </a>
         </div>
-        <a href="/" class="logo-menu" aria-label="Cohésion Sportive - accueil"><img src="@/assets/images/cohésion+sportive+(1)-1920w.webp" alt="Logo Cohésion Sportive"
+        <a href="/" class="logo-menu" aria-label="Cohésion Sportive - accueil"><img src="@/assets/images/logo-menu.webp" alt="Logo Cohésion Sportive"
             width="100" height="100"></a>
         <div class="nav-content">
           <a href="#services" :class="{ 'active': activeSection === 'services' }">
@@ -64,7 +64,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', checkActiveSection));
         </div>
       </nav>
       <div class="nav-burger">
-        <a href="/" class="logo-menu" aria-label="Cohésion Sportive - accueil"><img src="@/assets/images/cohésion+sportive+(1)-1920w.webp" alt="Logo Cohésion Sportive"
+        <a href="/" class="logo-menu" aria-label="Cohésion Sportive - accueil"><img src="@/assets/images/logo-menu.webp" alt="Logo Cohésion Sportive"
             width="100" height="100"></a>
         <button class="burger-menu" @click="toggleMenu" aria-label="burger menu">
           <div class="burger burger-top"></div>
@@ -82,7 +82,9 @@ onBeforeUnmount(() => window.removeEventListener('scroll', checkActiveSection));
     </div>
   </header>
 
-  <RouterView />
+  <main>
+    <RouterView />
+  </main>
   <a href="https://calendly.com/cohesion-sportive"
     class="calendly" target="_blank" rel="noopener" aria-label="Prendre rendez-vous sur Calendly">
     <font-awesome-icon :icon="['fas', 'calendar-days']" />

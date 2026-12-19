@@ -1,3 +1,11 @@
 # Fichiers de build avec hash dans le nom : cache navigateur 1 an
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Police (nom fixe : la renommer si on la change)
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images publiques (nom fixe : les renommer si on les change)
+/images/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -2,7 +2,9 @@
 
 @font-face {
   font-family: 'Comfortaa';
-  src: url("../assets/fonts/Comfortaa-VariableFont_wght.woff2") format("woff2");
+  /* fichier dans public/fonts, préchargé dans index.html */
+  src: url("/fonts/comfortaa.woff2") format("woff2");
+  font-weight: 300 700;
   font-display: swap;
 }
 
