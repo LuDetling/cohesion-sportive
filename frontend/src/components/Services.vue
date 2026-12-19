@@ -6,8 +6,8 @@
                 <div class="left-content-background">
                     <div class="content">
                         <h3>Coaching à domicile</h3>
-                        <a href="https://calendly.com/cohesion-sportive?fbclid=PAZXh0bgNhZW0CMTEAAaY1qIkGeGkejxCNc4zarEAEc2WKgzyMPwdZeyv_wFwJwiVMNjR6EH6DDvs_aem_Xwn90fz4-IUumvj-oIFGHA"
-                            class="btn btn-border" target="_blank">Réserver mon coaching</a>
+                        <a href="https://calendly.com/cohesion-sportive"
+                            class="btn btn-border" target="_blank" rel="noopener">Réserver mon coaching</a>
                         <div class="arrow">↓</div>
                         <div class="accordion">
                             <button @click="(isExpandedLeftTop = !isExpandedLeftTop) && (isExpandedLeftBottom = false)"
@@ -41,7 +41,7 @@
                             <button
                                 @click="(isExpandedLeftBottom = !isExpandedLeftBottom) && (isExpandedLeftTop = false)"
                                 :class="{ collapse: isExpandedLeftBottom }">
-                                <h4>Pourquoi choisir cette préstation ?</h4>
+                                <h4>Pourquoi choisir cette prestation ?</h4>
                                 <div class="content-plus">
                                     <div class="plus"></div>
                                     <div class="moins"></div>
@@ -76,14 +76,13 @@
                     <h3>Coaching individuel</h3>
                     <div class="offre-seance">50€ HT/séance</div>
                     <p class="text-seance">Chaque séance sera limitée à 1 heure maximum</p>
-                    <a href="https://calendly.com/cohesion-sportive?fbclid=PAZXh0bgNhZW0CMTEAAaY1qIkGeGkejxCNc4zarEAEc2WKgzyMPwdZeyv_wFwJwiVMNjR6EH6DDvs_aem_Xwn90fz4-IUumvj-oIFGHA"
-                        class="btn btn-border-brown" target="_blank">Réserver mon coaching</a>
-                    <h4>Parainnage</h4>
+                    <a href="https://calendly.com/cohesion-sportive"
+                        class="btn btn-border-brown" target="_blank" rel="noopener">Réserver mon coaching</a>
+                    <h4>Parrainage</h4>
                     <ul>
                         <li>1 séance offerte pour le parrain*</li>
                         <li>Première séance offerte pour le parrainé*</li>
                     </ul>
-                    <!-- </div> -->
                     <div class="text">
                         <p>*Un minimum de 5 séances effectuées est requis pour accéder au parrainage.
                         </p>
@@ -100,8 +99,8 @@
                 <div class="right-content-background">
                     <div class="content">
                         <h3>Coaching en ligne</h3>
-                        <a href="https://calendly.com/cohesion-sportive?fbclid=PAZXh0bgNhZW0CMTEAAaY1qIkGeGkejxCNc4zarEAEc2WKgzyMPwdZeyv_wFwJwiVMNjR6EH6DDvs_aem_Xwn90fz4-IUumvj-oIFGHA"
-                            class="btn btn-border" target="_blank">Réserver mon coaching</a>
+                        <a href="https://calendly.com/cohesion-sportive"
+                            class="btn btn-border" target="_blank" rel="noopener">Réserver mon coaching</a>
                         <div class="arrow">↓</div>
                         <div class="accordion">
                             <button
@@ -134,7 +133,7 @@
                             <button
                                 @click="(isExpandedRightBottom = !isExpandedRightBottom) && (isExpandedRightTop = false)"
                                 :class="{ collapse: isExpandedRightBottom }">
-                                <h4>Pourquoi choisir cette préstation ?</h4>
+                                <h4>Pourquoi choisir cette prestation ?</h4>
                                 <div class="content-plus">
                                     <div class="plus"></div>
                                     <div class="moins"></div>
@@ -174,34 +173,8 @@
                 <div class="tarifs">
                     <div>
                         <h3>Contrat</h3>
-                        <!-- <table>
-                            <thead>
-                                <tr>
-                                    <th>Engagement</th>
-                                    <th>Tarifs</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>3 mois</td>
-                                    <td>345 euros HT (Soit 115 euros/mois)</td>
-                                </tr>
-                                <tr>
-                                    <td>6 mois</td>
-                                    <td>660 euros HT (Soit 110 euros/mois)</td>
-                                </tr>
-                                <tr>
-                                    <td>1 an</td>
-                                    <td>1200 euros HT (Soit 100 euros/mois)</td>
-                                </tr>
-                            </tbody>
-                        </table> -->
-                        <!-- <div class="text">
-                            <p>Programme inclut.</p>
-                            <p>Facilités de paiement (paiement en 3, 6 ou 12 fois).</p>
-                        </div> -->
-                        <a href="https://calendly.com/cohesion-sportive?fbclid=PAZXh0bgNhZW0CMTEAAaY1qIkGeGkejxCNc4zarEAEc2WKgzyMPwdZeyv_wFwJwiVMNjR6EH6DDvs_aem_Xwn90fz4-IUumvj-oIFGHA"
-                            class="btn btn-border-brown" target="_blank">Réserver mon coaching</a>
+                        <a href="https://calendly.com/cohesion-sportive"
+                            class="btn btn-border-brown" target="_blank" rel="noopener">Réserver mon coaching</a>
                     </div>
                 </div>
             </div>
@@ -424,13 +397,13 @@ section {
         }
 
         .left-content-background {
-            background-image: url('@/assets/images/exo-sol.png');
+            background-image: url('@/assets/images/exo-sol.webp');
             // background-size: cover;
             color: white;
         }
 
         .right-content-background {
-            background-image: url('@/assets/images/nourriture.png');
+            background-image: url('@/assets/images/nourriture.webp');
             // background-size: contain;
             color: white;
             background-position: right;

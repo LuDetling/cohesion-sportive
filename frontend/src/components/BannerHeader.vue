@@ -1,18 +1,20 @@
 <template>
     <div class="banner-header">
         <div class="on-img">
-            <img src="@/assets/images/logo-grey.webp" alt="Logo cohésion sportive" class="logo-header" width="300">
+            <img src="@/assets/images/logo-grey.webp" alt="Logo Cohésion Sportive" class="logo-header" width="300" fetchpriority="high">
             <div class="right-content">
-                <h1>Chloé Douguedroit</h1>
-                <div class="text">Coach sportive diplômée</div>
+                <h1>
+                    <span class="name">Chloé Douguedroit</span>
+                    <span class="text">Coach sportive diplômée au Mans</span>
+                </h1>
                 <div class="location">
                     Le Mans • En ligne
                 </div>
                 <a href="#contact" class="btn btn-border">Me contacter</a>
             </div>
         </div>
-        <a href="#description" class="scroll-down">
-            <img src="../assets/images/scroll-down.gif" alt="scroll down" width="50">
+        <a href="#description" class="scroll-down" aria-label="Descendre vers la présentation">
+            <img src="../assets/images/scroll-down.webp" alt="" width="50" aria-hidden="true">
         </a>
     </div>
 </template>
@@ -104,7 +106,6 @@
             h1 {
                 font-size: 55px;
                 color: white;
-                margin-bottom: 1rem;
 
                 @media screen and (max-width: 500px) {
                     font-size: 40px;
@@ -112,6 +113,14 @@
 
                 span {
                     display: block;
+                }
+
+                .name {
+                    margin-bottom: 1rem;
+                }
+
+                .text {
+                    font-weight: normal;
                 }
             }
 

@@ -3,7 +3,7 @@
         <div class="container">
             <div class="on-background">
                 <h2>Me contacter</h2>
-                <Form @submit="sendEmail" :validation-schema="contactSchema" v-slot="{ handleSubmit, resetForm }">
+                <Form @submit="sendEmail" :validation-schema="contactSchema">
                     <div>
                         <div class="lastname">
                             <label for="lastname">Nom</label>
@@ -39,14 +39,13 @@
                         {{ sending ? "Envoi en cours..." : "Envoyer" }}
                     </button>
                 </Form>
-                <!-- <p v-if="valideForm || errorForm">{{ valideForm || errorForm }}</p> -->
                 <p v-if="statusMessage">{{ statusMessage }}</p>
             </div>
         </div>
     </section>
 </template>
 <script setup>
-import { Field, Form, ErrorMessage, useForm } from 'vee-validate';
+import { Field, Form, ErrorMessage } from 'vee-validate';
 import { ref } from 'vue';
 import * as yup from 'yup';
 import emailjs from '@emailjs/browser'
@@ -70,7 +69,7 @@ const sendEmail = async (values, { resetForm }) => {
     try {
         statusMessage.value = "Envoi en cours..."
 
-        const response = await emailjs.send(
+        await emailjs.send(
             import.meta.env.VITE_EMAILJS_SERVICE_ID,
             import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
             {
@@ -84,7 +83,6 @@ const sendEmail = async (values, { resetForm }) => {
         )
 
         statusMessage.value = "Email envoyé avec succès !"
-        console.log('SUCCESS!', response.status, response.text)
 
         // Réinitialiser le formulaire
         resetForm()
@@ -101,7 +99,7 @@ const sendEmail = async (values, { resetForm }) => {
 </script>
 <style lang="scss" scoped>
 #contact {
-    background-image: url("@/assets/images/salle-muscu.png");
+    background-image: url("@/assets/images/salle-muscu.webp");
     background-attachment: fixed;
     -webkit-background-size: cover;
     -moz-background-size: cover;

@@ -1,53 +1,37 @@
-import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 
-const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [
-    {
-      path: '/',
-      name: 'home',
-      component: HomeView,
-      meta: {
-        title: 'Cohésion Sportive | Coach Personnel',
-        description: 'Coaching sportif personnalisé au Mans. Programmes sur mesure, suivi personnalisé et résultats garantis.',
-        keywords: 'coach sportif, personal trainer, fitness, remise en forme'
-      },
+// Le routeur est créé par vite-ssg (voir main.js)
+export const routes = [
+  {
+    path: '/',
+    name: 'home',
+    component: HomeView,
+    meta: {
+      title: 'Coach sportive au Mans et en ligne | Cohésion Sportive – Chloé Douguedroit',
+      description: 'Chloé Douguedroit, coach sportive diplômée au Mans (72) : coaching personnalisé à domicile et en ligne, programmes sur mesure, Pilates et renforcement musculaire. 50 € la séance.'
     },
-    {
-      path: '/:pathMatch(.*)*',
-      redirect: '/'
-    }
-  ],
-})
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    redirect: '/'
+  }
+]
 
-router.beforeEach((to, from, next) => {
-  document.title = to.meta.title
+export function setupRouterMeta(router) {
+  // Côté navigateur uniquement : au pré-rendu, title/description viennent d'index.html
+  if (import.meta.env.SSR) return
+  router.beforeEach((to) => {
+    if (to.meta.title) document.title = to.meta.title
+    if (to.meta.description) updateMetaDescription(to.meta.description)
+  })
+}
 
-  // Mise à jour des meta tags
-  updateMetaTags(to.meta)
-
-  next()
-})
-
-function updateMetaTags(meta) {
-  // Description
+function updateMetaDescription(description) {
   let descriptionTag = document.querySelector('meta[name="description"]')
   if (!descriptionTag) {
     descriptionTag = document.createElement('meta')
     descriptionTag.setAttribute('name', 'description')
     document.head.appendChild(descriptionTag)
   }
-  descriptionTag.setAttribute('content', meta.description)
-
-  // Keywords
-  let keywordsTag = document.querySelector('meta[name="keywords"]')
-  if (!keywordsTag) {
-    keywordsTag = document.createElement('meta')
-    keywordsTag.setAttribute('name', 'keywords')
-    document.head.appendChild(keywordsTag)
-  }
-  keywordsTag.setAttribute('content', meta.keywords)
+  descriptionTag.setAttribute('content', description)
 }
-
-export default router

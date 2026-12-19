@@ -1,0 +1,7 @@
+
+# Fichiers temporaires draw.io
+.$*.bkp
+.$*.dtmp
+
+# Backend retiré du dépôt (fichiers locaux conservés)
+backend/

@@ -1,10 +1,10 @@
 <template>
     <footer>
-        <a href="#" aria-label="Logo Cohésion Sportive" class="logo-footer">
-            <img src="@/assets/images/logo-sans-texte.webp" alt="Logo Cohésion Sportive sans texte" width="70">
+        <a href="/" aria-label="Cohésion Sportive - retour en haut" class="logo-footer">
+            <img src="@/assets/images/logo-sans-texte.webp" alt="" width="70" loading="lazy">
         </a>
         <div>
-            <div>Le mans, France</div>
+            <div>Le Mans, France</div>
             <div>72000</div>
         </div>
         <div>
@@ -15,15 +15,13 @@
         <div>
             <h2>Me retrouver</h2>
             <div class="social">
-                <!-- <a href="#"><font-awesome-icon :icon="['fab', 'facebook-f']" /></a> -->
-                <a href="https://www.linkedin.com/in/chloe-douguedroit-649896331/" target="_blank"
-                    aria-label="Icone linkedin">
+                <a href="https://www.linkedin.com/in/chloe-douguedroit-649896331/" target="_blank" rel="noopener"
+                    aria-label="LinkedIn de Chloé Douguedroit">
                     <font-awesome-icon :icon="['fab', 'linkedin-in']" />
                 </a>
-                <a href="https://www.instagram.com/cohesion.sportive/" target="_blank" aria-label="Icone instagram">
+                <a href="https://www.instagram.com/cohesion.sportive/" target="_blank" rel="noopener" aria-label="Instagram Cohésion Sportive">
                     <font-awesome-icon :icon="['fab', 'instagram']" />
                 </a>
-                <!-- <a href="#"><font-awesome-icon :icon="['fab', 'whatsapp']" /></a> -->
             </div>
         </div>
     </footer>

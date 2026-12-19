@@ -11,6 +11,7 @@ node_modules
 .DS_Store
 dist
 dist-ssr
+.vite-ssg-temp
 coverage
 *.local
 
@@ -28,3 +29,7 @@ coverage
 *.sw?
 
 *.tsbuildinfo
+
+# Cache Vite et fichiers temporaires
+.vite
+vite.config.js.timestamp-*

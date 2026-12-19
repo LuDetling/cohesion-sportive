@@ -20,7 +20,7 @@
             </div>
             <div class="right-content">
                 <h2>Qui suis-je ?</h2>
-                <img src="@/assets/images/chlo.jpg" alt="Photo de moi" width="300">
+                <img src="@/assets/images/chlo.webp" alt="Chloé Douguedroit, coach sportive au Mans" width="300" loading="lazy">
             </div>
         </div>
     </section>

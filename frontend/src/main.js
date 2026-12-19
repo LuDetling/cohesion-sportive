@@ -1,29 +1,24 @@
 import './assets/main.css'
 
-import { createApp } from 'vue'
-import { createPinia } from 'pinia'
-
-/* import the fontawesome core */
+import { ViteSSG } from 'vite-ssg'
 import { library } from '@fortawesome/fontawesome-svg-core'
-
-/* import font awesome icon component */
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-
-/* import specific icons */
-import { faFacebookF, faLinkedinIn, faInstagram, faWhatsapp } from '@fortawesome/free-brands-svg-icons'
-import { faCalendar, faCalendarDays, faUserSecret } from '@fortawesome/free-solid-svg-icons'
-
-/* add icons to the library */
-library.add({ faFacebookF, faLinkedinIn, faInstagram, faWhatsapp, faCalendar, faCalendarDays })
+import { faLinkedinIn, faInstagram } from '@fortawesome/free-brands-svg-icons'
+import { faCalendarDays } from '@fortawesome/free-solid-svg-icons'
 
 import App from './App.vue'
-import router from './router'
+import { routes, setupRouterMeta } from './router'
 
-const app = createApp(App)
+// Icônes utilisées sur le site (footer + bouton Calendly)
+library.add(faLinkedinIn, faInstagram, faCalendarDays)
 
-app.use(createPinia())
-app.use(router)
-app.component('font-awesome-icon', FontAwesomeIcon)
-app.mount('#app')
-
-
+// vite-ssg pré-rend la page en HTML au build (meilleur référencement),
+// puis Vue prend le relais côté navigateur.
+export const createApp = ViteSSG(
+  App,
+  { routes, base: import.meta.env.BASE_URL },
+  ({ app, router }) => {
+    app.component('font-awesome-icon', FontAwesomeIcon)
+    setupRouterMeta(router)
+  },
+)

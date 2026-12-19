@@ -1,7 +1,7 @@
 <script setup>
-import { RouterLink, RouterView } from 'vue-router'
+import { RouterView } from 'vue-router'
 import Footer from './components/Footer.vue';
-import { ref } from 'vue';
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 
 const toggleMenu = () => {
   const burger = document.querySelector('.burger-menu');
@@ -10,19 +10,6 @@ const toggleMenu = () => {
   navMobile.classList.toggle('active');
 }
 
-const sections = ref([{
-  id: 'who',
-  title: 'A propos'
-}, {
-  id: 'whyme',
-  title: 'Pourquoi moi ?'
-}, {
-  id: 'services',
-  title: 'Services & tarifs'
-}, {
-  id: 'contact',
-  title: 'Contact'
-}])
 const activeSection = ref('')
 
 const checkActiveSection = () => {
@@ -38,10 +25,9 @@ const checkActiveSection = () => {
   });
 }
 
-window.addEventListener('scroll', checkActiveSection);
-
-// a changer en verifiant le token
-const isConnected = ref(false);
+// Uniquement dans le navigateur (pas pendant le pré-rendu)
+onMounted(() => window.addEventListener('scroll', checkActiveSection));
+onBeforeUnmount(() => window.removeEventListener('scroll', checkActiveSection));
 
 </script>
 
@@ -59,7 +45,7 @@ const isConnected = ref(false);
             <p>Pourquoi moi ?</p>
           </a>
         </div>
-        <a href="#" class="logo-menu"><img src="@/assets/images/cohésion+sportive+(1)-1920w.webp" alt="Logo menu"
+        <a href="/" class="logo-menu" aria-label="Cohésion Sportive - accueil"><img src="@/assets/images/cohésion+sportive+(1)-1920w.webp" alt="Logo Cohésion Sportive"
             width="100" height="100"></a>
         <div class="nav-content">
           <a href="#services" :class="{ 'active': activeSection === 'services' }">
@@ -70,27 +56,10 @@ const isConnected = ref(false);
             <p>Contact</p>
             <p>Contact</p>
           </a>
-          <!-- <RouterLink to="/#contact" :class="{ 'active': activeSection === 'contact' }">
-            <p>Contact</p>
-            <p>Contact</p>
-          </RouterLink> -->
-          <RouterLink to="/calendar" v-if="isConnected">
-            <p>RDV</p>
-            <p>RDV</p>
-          </RouterLink>
         </div>
-        <RouterLink to="/register" v-if="isConnected">
-          <p>Inscription</p>
-          <p>Inscription</p>
-        </RouterLink>
-        <RouterLink to="/login" v-if="isConnected">
-          <p>Connexion</p>
-          <p>Connexion</p>
-        </RouterLink>
-
       </nav>
       <div class="nav-burger">
-        <a href="#" class="logo-menu"><img src="@/assets/images/cohésion+sportive+(1)-1920w.webp" alt="Logo menu"
+        <a href="/" class="logo-menu" aria-label="Cohésion Sportive - accueil"><img src="@/assets/images/cohésion+sportive+(1)-1920w.webp" alt="Logo Cohésion Sportive"
             width="100" height="100"></a>
         <button class="burger-menu" @click="toggleMenu" aria-label="burger menu">
           <div class="burger burger-top"></div>
@@ -103,17 +72,14 @@ const isConnected = ref(false);
           <a href="#whyme" :class="{ 'active': activeSection === 'whyme' }">Pourquoi moi ?</a>
           <a href="#services" :class="{ 'active': activeSection === 'services' }">Services & tarifs</a>
           <a href="#contact" :class="{ 'active': activeSection === 'contact' }">Contact</a>
-          <RouterLink to="/calendar" v-if="isConnected">
-            <p>RDV</p>
-          </RouterLink>
         </div>
       </nav>
     </div>
   </header>
 
   <RouterView />
-  <a href="https://calendly.com/cohesion-sportive?fbclid=PAZXh0bgNhZW0CMTEAAaY1qIkGeGkejxCNc4zarEAEc2WKgzyMPwdZeyv_wFwJwiVMNjR6EH6DDvs_aem_Xwn90fz4-IUumvj-oIFGHA"
-    class="calendly" target="_blank">
+  <a href="https://calendly.com/cohesion-sportive"
+    class="calendly" target="_blank" rel="noopener" aria-label="Prendre rendez-vous sur Calendly">
     <font-awesome-icon :icon="['fas', 'calendar-days']" />
   </a>
 
